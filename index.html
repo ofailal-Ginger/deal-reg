@@ -11,45 +11,119 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-  html,body{margin:0;min-height:100%;background:#14294D;color:#fff;font:16px/1.45 -apple-system,"Segoe UI",Arial,sans-serif}
-  main{max-width:420px;margin:0 auto;padding:48px 24px;text-align:center}
-  img{width:96px;height:96px;border-radius:22px}
-  h1{font-size:24px;margin:16px 0 8px}
+  html,body{margin:0;min-height:100%;background:#14294D;color:#fff;font:16px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  main{max-width:440px;margin:0 auto;padding:40px 20px 48px;text-align:center}
+  img.logo{width:96px;height:96px;border-radius:22px}
+  h1{font-size:24px;margin:14px 0 6px}
   p{color:#D7DEEA;margin:8px 0}
-  ol{text-align:left;color:#D7DEEA;padding-left:22px}
-  a.b{display:inline-block;margin-top:20px;background:#C9A227;color:#14294D;font-weight:700;text-decoration:none;
+  .carte{background:#1E3766;border-radius:14px;padding:14px 16px;margin:16px 0;text-align:left}
+  .carte h2{font-size:17px;margin:0 0 8px;color:#C9A227}
+  ol{margin:0;padding-left:22px;color:#EEF2F8}
+  li{margin:6px 0}
+  b{color:#fff}
+  details{background:#1E3766;border-radius:14px;margin:10px 0;text-align:left}
+  summary{cursor:pointer;padding:14px 16px;font-weight:700;color:#C9A227;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:#D7DEEA}
+  details[open] summary::after{content:"–"}
+  details ol{padding:0 16px 14px 38px}
+  .aide{font-size:14px}
+  a.b{display:inline-block;margin-top:18px;background:#C9A227;color:#14294D;font-weight:700;text-decoration:none;
       padding:14px 22px;border-radius:10px;min-width:200px}
   #installer{display:none}
+  .autres{margin-top:22px;font-size:14px;color:#D7DEEA;text-align:left}
 </style>
 </head>
 <body>
 <main>
-  <img src="apple-touch-icon.png" alt="">
+  <img class="logo" src="apple-touch-icon.png" alt="">
   <h1>Deal Reg</h1>
+
   <div id="installer">
-    <p>Add Deal Reg to the Home Screen:</p>
-    <ol>
-      <li>In Safari, tap the Share button.</li>
-      <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
-      <li>Open Deal Reg from the new icon. It opens in Safari, signed in with your Ginger Google account.</li>
-    </ol>
+    <p>Add Deal Reg to your Home Screen.</p>
+    <div class="carte" id="ici"></div>
+
+    <p class="autres">Another phone or browser?</p>
+    <div id="liste"></div>
+
+    <div class="carte aide">
+      <h2>If it does not open</h2>
+      <ol>
+        <li>The console only opens with your <b>Ginger</b> Google account (@gingertelecom.com).</li>
+        <li>If you see "Sorry, unable to open the file", another Google account is active in this browser: sign out of the other accounts (accounts.google.com), or switch to your Ginger account, then open Deal Reg again.</li>
+        <li>The first time, Google asks you to allow the console: tap <b>Allow</b>.</li>
+      </ol>
+    </div>
   </div>
+
   <p id="ouverture">Opening the Deal Reg console…</p>
   <a class="b" id="lien" href="#">Open Deal Reg</a>
 </main>
+
 <script>
-  /* Ginger Telecom: Home Screen shortcut for the Deal Reg console. No data here; the console itself
-     is restricted to the gingertelecom.com Google accounts. ?install shows the steps instead of opening it,
-     and resets the address so that the Home Screen icon opens the console directly. */
+  /* Ginger Telecom: Home Screen shortcut for the Deal Reg console. No data here; the console itself is restricted
+     to gingertelecom.com Google accounts. ?install shows the steps for this phone and browser instead of opening the
+     console, then resets the address, so the Home Screen icon opens the console directly. */
   var CONSOLE = 'https://script.google.com/a/macros/gingertelecom.com/s/AKfycbz0M_l9c0XHDGKGa38OSdp51kT6R1yXq-AzsKgf-yCnH9tlBEsPUTJBjYfYRqLBFAdYhA/exec';
-  document.getElementById('lien').href = CONSOLE;
-  if (/[?&]install\b/.test(location.search)) {
-    document.getElementById('installer').style.display = 'block';
-    document.getElementById('ouverture').style.display = 'none';
-    history.replaceState(null, '', location.pathname);
-  } else {
-    location.replace(CONSOLE);
+
+  var ETAPES = {
+    'ios-safari': { titre: 'iPhone · Safari', etapes: [
+      'Tap the <b>Share</b> button (the square with an arrow, at the bottom or top of the screen).',
+      'Scroll down and tap <b>Add to Home Screen</b>.',
+      'Keep the name <b>Deal Reg</b>, then tap <b>Add</b>.',
+      'Open Deal Reg from the new gold icon.'] },
+    'ios-chrome': { titre: 'iPhone · Chrome', etapes: [
+      'Tap the <b>Share</b> button (the square with an arrow, in the address bar).',
+      'Tap <b>Add to Home Screen</b>. If you do not see it, tap <b>More</b> or <b>Edit Actions</b> first.',
+      'Keep the name <b>Deal Reg</b>, then tap <b>Add</b>.',
+      'Open Deal Reg from the new gold icon.'] },
+    'android-chrome': { titre: 'Samsung or Android · Chrome', etapes: [
+      'Tap the <b>⋮</b> menu (top right).',
+      'Tap <b>Add to Home screen</b> (on some phones: <b>Install app</b>).',
+      'Keep the name <b>Deal Reg</b>, then tap <b>Add</b> (and <b>Add</b> again if asked).',
+      'Open Deal Reg from the new gold icon.'] },
+    'samsung': { titre: 'Samsung · Samsung Internet', etapes: [
+      'Tap the <b>☰</b> menu (bottom right).',
+      'Tap <b>Add page to</b>, then <b>Home screen</b>.',
+      'Keep the name <b>Deal Reg</b>, then tap <b>Add</b>.',
+      'Open Deal Reg from the new gold icon.'] },
+    'android-firefox': { titre: 'Android · Firefox', etapes: [
+      'Tap the <b>⋮</b> menu.',
+      'Tap <b>Add to Home screen</b> (on some versions: <b>Add app to Home screen</b>).',
+      'Tap <b>Add</b>.',
+      'Open Deal Reg from the new gold icon.'] }
+  };
+  var ORDRE = ['ios-safari', 'ios-chrome', 'android-chrome', 'samsung', 'android-firefox'];
+
+  /* Le telephone et le navigateur, d'apres l'agent utilisateur. */
+  function navigateurDe(ua) {
+    ua = String(ua || '');
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && /Mobile/i.test(ua));
+    if (ios) return /CriOS/i.test(ua) ? 'ios-chrome' : 'ios-safari';
+    if (/SamsungBrowser/i.test(ua)) return 'samsung';
+    if (/Android/i.test(ua) && /Firefox/i.test(ua)) return 'android-firefox';
+    if (/Android/i.test(ua)) return 'android-chrome';
+    return '';
   }
+
+  function liste(e) { return '<ol><li>' + e.etapes.join('</li><li>') + '</li></ol>'; }
+
+  if (typeof document !== 'undefined') {
+    document.getElementById('lien').href = CONSOLE;
+    if (/[?&]install\b/.test(location.search)) {
+      var ici = navigateurDe(navigator.userAgent) || 'ios-safari';
+      document.getElementById('ici').innerHTML = '<h2>' + ETAPES[ici].titre + '</h2>' + liste(ETAPES[ici]);
+      document.getElementById('liste').innerHTML = ORDRE.filter(function (k) { return k !== ici; }).map(function (k) {
+        return '<details><summary>' + ETAPES[k].titre + '</summary>' + liste(ETAPES[k]) + '</details>';
+      }).join('');
+      document.getElementById('installer').style.display = 'block';
+      document.getElementById('ouverture').style.display = 'none';
+      history.replaceState(null, '', location.pathname);
+    } else {
+      location.replace(CONSOLE);
+    }
+  }
+  if (typeof module !== 'undefined') module.exports = { navigateurDe: navigateurDe };
 </script>
 </body>
 </html>
