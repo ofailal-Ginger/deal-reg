@@ -40,11 +40,19 @@
   <h1>Deal Reg</h1>
 
   <div id="installer">
-    <p>Add Deal Reg to your Home Screen.</p>
+    <p>Add Deal Reg to your Home Screen <b>from this page</b>.<br>Do not open the console first.</p>
     <div class="carte" id="ici"></div>
 
     <p class="autres">Another phone or browser?</p>
     <div id="liste"></div>
+
+    <div class="carte aide">
+      <h2>If the icon is a gray letter</h2>
+      <ol>
+        <li>The icon was added from the console instead of this page. Remove it (press and hold the icon, then <b>Remove</b>).</li>
+        <li>Open this page again and add the icon from here: the preview must show the gold <b>DR</b> icon before you tap <b>Add</b>.</li>
+      </ol>
+    </div>
 
     <div class="carte aide">
       <h2>If it does not open</h2>
@@ -58,6 +66,7 @@
 
   <p id="ouverture">Opening the Deal Reg console…</p>
   <a class="b" id="lien" href="#">Open Deal Reg</a>
+  <p id="deja" class="autres" style="display:none;text-align:center">Already added? <a id="lien2" href="#" style="color:#C9A227">Open Deal Reg</a></p>
 </main>
 
 <script>
@@ -71,27 +80,27 @@
       'Tap the <b>Share</b> button (the square with an arrow, at the bottom or top of the screen).',
       'Scroll down and tap <b>Add to Home Screen</b>.',
       'Keep the name <b>Deal Reg</b>, then tap <b>Add</b>.',
-      'Open Deal Reg from the new gold icon.'] },
+      'The preview shows the gold <b>DR</b> icon: then tap <b>Add</b>. Open Deal Reg from the new icon.'] },
     'ios-chrome': { titre: 'iPhone · Chrome', etapes: [
       'Tap the <b>Share</b> button (the square with an arrow, in the address bar).',
       'Tap <b>Add to Home Screen</b>. If you do not see it, tap <b>More</b> or <b>Edit Actions</b> first.',
       'Keep the name <b>Deal Reg</b>, then tap <b>Add</b>.',
-      'Open Deal Reg from the new gold icon.'] },
+      'The preview shows the gold <b>DR</b> icon: then tap <b>Add</b>. Open Deal Reg from the new icon.'] },
     'android-chrome': { titre: 'Samsung or Android · Chrome', etapes: [
       'Tap the <b>⋮</b> menu (top right).',
       'Tap <b>Add to Home screen</b> (on some phones: <b>Install app</b>).',
       'Keep the name <b>Deal Reg</b>, then tap <b>Add</b> (and <b>Add</b> again if asked).',
-      'Open Deal Reg from the new gold icon.'] },
+      'The preview shows the gold <b>DR</b> icon: then tap <b>Add</b>. Open Deal Reg from the new icon.'] },
     'samsung': { titre: 'Samsung · Samsung Internet', etapes: [
       'Tap the <b>☰</b> menu (bottom right).',
       'Tap <b>Add page to</b>, then <b>Home screen</b>.',
       'Keep the name <b>Deal Reg</b>, then tap <b>Add</b>.',
-      'Open Deal Reg from the new gold icon.'] },
+      'The preview shows the gold <b>DR</b> icon: then tap <b>Add</b>. Open Deal Reg from the new icon.'] },
     'android-firefox': { titre: 'Android · Firefox', etapes: [
       'Tap the <b>⋮</b> menu.',
       'Tap <b>Add to Home screen</b> (on some versions: <b>Add app to Home screen</b>).',
       'Tap <b>Add</b>.',
-      'Open Deal Reg from the new gold icon.'] }
+      'The preview shows the gold <b>DR</b> icon: then tap <b>Add</b>. Open Deal Reg from the new icon.'] }
   };
   var ORDRE = ['ios-safari', 'ios-chrome', 'android-chrome', 'samsung', 'android-firefox'];
 
@@ -118,6 +127,10 @@
       }).join('');
       document.getElementById('installer').style.display = 'block';
       document.getElementById('ouverture').style.display = 'none';
+      /* 16 decembre : le gros bouton poussait a ouvrir la console avant d'ajouter l'icone (icone grise « C »). */
+      document.getElementById('lien').style.display = 'none';
+      document.getElementById('lien2').href = CONSOLE;
+      document.getElementById('deja').style.display = 'block';
       history.replaceState(null, '', location.pathname);
     } else {
       location.replace(CONSOLE);
