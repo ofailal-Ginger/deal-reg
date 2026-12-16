@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Deal Reg</title>
+<meta name="apple-mobile-web-app-title" content="Deal Reg">
+<meta name="theme-color" content="#14294D">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html,body{margin:0;min-height:100%;background:#14294D;color:#fff;font:16px/1.45 -apple-system,"Segoe UI",Arial,sans-serif}
+  main{max-width:420px;margin:0 auto;padding:48px 24px;text-align:center}
+  img{width:96px;height:96px;border-radius:22px}
+  h1{font-size:24px;margin:16px 0 8px}
+  p{color:#D7DEEA;margin:8px 0}
+  ol{text-align:left;color:#D7DEEA;padding-left:22px}
+  a.b{display:inline-block;margin-top:20px;background:#C9A227;color:#14294D;font-weight:700;text-decoration:none;
+      padding:14px 22px;border-radius:10px;min-width:200px}
+  #installer{display:none}
+</style>
+</head>
+<body>
+<main>
+  <img src="apple-touch-icon.png" alt="">
+  <h1>Deal Reg</h1>
+  <div id="installer">
+    <p>Add Deal Reg to the Home Screen:</p>
+    <ol>
+      <li>In Safari, tap the Share button.</li>
+      <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      <li>Open Deal Reg from the new icon. It opens in Safari, signed in with your Ginger Google account.</li>
+    </ol>
+  </div>
+  <p id="ouverture">Opening the Deal Reg console…</p>
+  <a class="b" id="lien" href="#">Open Deal Reg</a>
+</main>
+<script>
+  /* Ginger Telecom: Home Screen shortcut for the Deal Reg console. No data here; the console itself
+     is restricted to the gingertelecom.com Google accounts. ?install shows the steps instead of opening it,
+     and resets the address so that the Home Screen icon opens the console directly. */
+  var CONSOLE = 'https://script.google.com/a/macros/gingertelecom.com/s/AKfycbz0M_l9c0XHDGKGa38OSdp51kT6R1yXq-AzsKgf-yCnH9tlBEsPUTJBjYfYRqLBFAdYhA/exec';
+  document.getElementById('lien').href = CONSOLE;
+  if (/[?&]install\b/.test(location.search)) {
+    document.getElementById('installer').style.display = 'block';
+    document.getElementById('ouverture').style.display = 'none';
+    history.replaceState(null, '', location.pathname);
+  } else {
+    location.replace(CONSOLE);
+  }
+</script>
+</body>
+</html>
